@@ -18,6 +18,8 @@ as modular regional Vials in SQLite.
 # Network use: this script downloads from download.geonames.org (plain HTTP).
 # Run it only when that is acceptable; the extracted .txt is cached afterwards.
 import os
+from pathlib import Path
+import shutil
 import sys
 import zipfile
 import urllib.request
@@ -64,7 +66,8 @@ def download_and_extract():
         urllib.request.urlretrieve(GEONAMES_URL, ZIP_FILE)
         print("[*] Unzipping dataset...")
         with zipfile.ZipFile(ZIP_FILE, 'r') as zip_ref:
-            zip_ref.extractall(".")
+            with zip_ref.open("cities15000.txt") as src, Path("cities15000.txt").open("wb") as dst:
+                shutil.copyfileobj(src, dst)
         print("[+] Dataset extracted successfully.")
     else:
         print("[*] GeoNames dataset text file already exists. Skipping download.")
